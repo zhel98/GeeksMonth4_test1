@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>{{ task.title }}</h1>
+
+<p>{{ task.description }}</p>
+
+<p>
+    {% if task.completed %}
+        Выполнено (ты крут броузи)
+    {% else %}
+        Не выполнено (ты лох броузи)
+    {% endif %}
+</p>
+
+<p>
+    Создано: {{ task.created_at }}
+</p>
+
+<a href="{% url 'task_list' %}">
+    Назад
+</a>
+
+{% endblock %}
